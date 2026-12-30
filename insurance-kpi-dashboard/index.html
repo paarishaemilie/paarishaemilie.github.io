@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Insurance KPI Dashboard Mockup | Paarisha Emilie</title>
+<meta name="description" content="A sample insurance KPI dashboard mockup built as one HTML file with made-up data, to agree on KPIs before building in Power BI or Looker.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fffcf5;--card:#fff;--ink:#261c15;--soft:#6d6056;--line:#ebe0cf;--accent:#9c5710;--context:#b9aea2;--good:#2f6b3c;--bad:#a5301f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.page{max-width:1160px;margin:auto;padding:24px max(16px,3vw) 56px}
+a{color:inherit;text-decoration-color:#e0a24e;text-underline-offset:4px}
+.note{padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#f8f1e4;font-size:15px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin:24px 0 20px}
+h1{font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.01em}
+.top p{margin-top:4px;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:12px}
+label{display:grid;gap:4px;color:var(--soft);font-size:14px}
+select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.wide{grid-column:span 4}.half{grid-column:span 2}
+.card h2{font-size:16px;font-weight:500}
+.card h2+p{color:var(--soft);font-size:14px}
+.kpi b{display:block;margin:4px 0;font-size:32px;line-height:1.2;font-weight:500;letter-spacing:-.02em}
+.kpi p{color:var(--soft);font-size:14px}
+.kpi .s{margin-top:6px;font-weight:500}.s.ok{color:var(--good)}.s.no{color:var(--bad)}
+svg{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}
+svg text{fill:var(--soft);font-size:13px}
+svg text.v{fill:var(--ink);font-weight:500}
+.bar{fill:var(--accent)}.hit{fill:transparent}.row:hover .bar,.row:focus .bar{fill:#7d4409}.row:focus{outline:0}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;color:var(--soft);font-size:14px}
+.legend i{display:inline-block;width:18px;height:3px;margin-right:7px;vertical-align:middle;border-radius:2px}
+.scroll{overflow-x:auto}
+table{width:100%;margin-top:10px;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500}thead th{color:var(--soft);font-size:14px}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;z-index:9;pointer-events:none;padding:8px 12px;border-radius:6px;background:var(--ink);color:#fffcf5;font-size:14px;line-height:1.45;white-space:pre-line}
+@media(max-width:900px){.kpi{grid-column:span 2}.half{grid-column:span 4}}
+@media(max-width:480px){.card{padding:14px}.kpi b{font-size:25px}h1{font-size:25px}.filters,.filters label{width:100%}}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="note"><strong>Mockup with made-up data.</strong> These numbers don’t come from any real insurer. <a href="../dashboard-mockup-with-claude/">Read how I built it</a></p>
+  <div class="top">
+    <div><h1>General insurance performance</h1><p id="scope" aria-live="polite"></p></div>
+    <div class="filters">
+      <label>Period<select id="period"><option value="0-12">Full year 2026</option><option value="0-3">Q1 2026</option><option value="3-6">Q2 2026</option><option value="6-9">Q3 2026</option><option value="9-12">Q4 2026</option></select></label>
+      <label>Channel<select id="channel"><option>All channels</option><option>Agents</option><option>Brokers</option><option>Direct</option></select></label>
+    </div>
+  </div>
+  <div class="grid">
+    <div id="kpis" style="display:contents"></div>
+    <section class="card wide"><h2>Is premium growing?</h2><p>Gross written premium by month, RM million</p>
+      <div class="legend"><span><i style="background:var(--accent)"></i>2026</span><span><i style="background:var(--context)"></i>2025</span></div><div id="trend"></div></section>
+    <section class="card half"><h2>Which products bring in the most premium?</h2><p>Gross written premium, RM million (made-up data)</p><div id="prem"></div></section>
+    <section class="card half"><h2>Which products cost the most in claims?</h2><p>Loss ratio, with the 60% target marked (made-up data)</p><div id="loss"></div></section>
+    <section class="card wide"><h2>Product detail</h2><div class="scroll"><table><thead><tr><th scope="col">Product</th><th scope="col" class="n">Premium (RM m)</th><th scope="col" class="n">Growth</th><th scope="col" class="n">Loss ratio</th><th scope="col" class="n">Renewal rate</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+    <section class="card wide"><h2>KPI definitions to agree on</h2><div class="scroll"><table><thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Target</th></tr></thead><tbody>
+      <tr><th scope="row">Gross written premium</th><td>Total premium on policies written in the period, before reinsurance</td><td>5% growth</td></tr>
+      <tr><th scope="row">Loss ratio</th><td>Claims incurred ÷ earned premium</td><td>60% or lower</td></tr>
+      <tr><th scope="row">Renewal rate</th><td>Policies renewed ÷ policies due for renewal</td><td>80% or higher</td></tr>
+      <tr><th scope="row">Claims settlement time</th><td>Average days from notification to final payment</td><td>14 days or fewer</td></tr>
+    </tbody></table></div></section>
+  </div>
+</main>
+<div id="tip" hidden></div>
+<script>
+// Made-up data. One row per product and channel, with fixed monthly patterns, so the numbers never change between visits.
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SEASON=[1.16,.9,1.04,.95,.93,1.01,1.05,.96,.98,1.02,.97,1.13], DRIFT=[-.03,-.01,.02,.01,-.02,.03,.02,.01,-.01,0,.02,-.02];
+const CH={Agents:{share:.5,loss:.01,renew:.02,days:0},Brokers:{share:.32,loss:-.02,renew:.01,days:-1},Direct:{share:.18,loss:.02,renew:-.07,days:-2}};
+const PRODUCTS=[{name:'Motor',base:9.4,growth:.06,loss:.67,renew:.83,days:13},{name:'Fire',base:5.2,growth:.08,loss:.41,renew:.86,days:19},{name:'Medical',base:4.1,growth:.12,loss:.72,renew:.81,days:9},{name:'Marine',base:2.3,growth:-.03,loss:.48,renew:.74,days:21},{name:'Personal accident',base:1.6,growth:.04,loss:.33,renew:.78,days:11}];
+const DATA=[];
+PRODUCTS.forEach((p,pi)=>Object.entries(CH).forEach(([ch,c],ci)=>MONTHS.forEach((_,m)=>{
+  const last=p.base*c.share*SEASON[m], now=last*(1+p.growth+DRIFT[(m+pi+ci)%12]);
+  const earned=now*.95, claims=earned*(p.loss+c.loss+DRIFT[(m+2*pi)%12]);
+  DATA.push({product:p.name,ch,m,last,now,earned,claims,due:now*100,renewed:now*100*(p.renew+c.renew),settled:claims*10,days:claims*10*(p.days+c.days)});
+})));
+const $=id=>document.getElementById(id), sum=(a,k)=>a.reduce((t,r)=>t+r[k],0), pct=(x,d=1)=>(x*100).toFixed(d)+'%', sign=x=>(x>=0?'+':'−')+pct(Math.abs(x));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const NS='http://www.w3.org/2000/svg', s=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const metrics=r=>({now:sum(r,'now'),growth:sum(r,'now')/sum(r,'last')-1,loss:sum(r,'claims')/sum(r,'earned'),renew:sum(r,'renewed')/sum(r,'due'),days:sum(r,'days')/sum(r,'settled')});
+const tip=$('tip'), hide=()=>tip.hidden=true;
+function show(text,x,y){tip.textContent=text;tip.hidden=false;const b=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(x+14,innerWidth-b.width-8))+'px';tip.style.top=Math.max(8,y-b.height-12)+'px'}
+
+function bars(box,items,fmt,max,target){
+  const w=box.clientWidth, lab=w<380?92:130, right=58, h=38, W=w-lab-right, x=v=>v/max*W;
+  const g=s('svg',{viewBox:`0 0 ${w} ${items.length*h+(target?22:4)}`,role:'group'});
+  items.forEach((d,i)=>{const y=i*h, row=s('g',{class:'row',tabindex:0,role:'img','aria-label':`${d.name}: ${fmt(d.v)}`});
+    const bw=Math.max(4,x(d.v));
+    row.append(s('text',{x:0,y:y+23},w<380&&d.name.length>12?'Pers. accident':d.name),s('path',{class:'bar',d:`M${lab} ${y+9}h${bw-4}a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h${4-bw}z`}),s('text',{class:'v',x:lab+Math.max(bw,target?x(target):0)+8,y:y+23},fmt(d.v)),s('rect',{class:'hit',x:0,y,width:w,height:h}));
+    const t=`${fmt(d.v)}\n${d.name}`; row.onpointermove=e=>show(t,e.clientX,e.clientY); row.onpointerleave=row.onblur=hide;
+    row.onfocus=()=>{const b=row.getBoundingClientRect();show(t,b.left+lab,b.top+10)}; g.append(row)});
+  if(target){const tx=lab+x(target),y=items.length*h;g.append(s('line',{x1:tx,x2:tx,y1:2,y2:y,stroke:'#261c15','stroke-width':1.5}),s('text',{x:tx,y:y+16,'text-anchor':'middle'},'Target '+pct(target,0)))}
+  box.replaceChildren(g);
+}
+function trend(box,rows,a,b){
+  const ms=MONTHS.slice(a,b).map((n,i)=>{const r=rows.filter(d=>d.m===a+i);return{n,now:sum(r,'now'),last:sum(r,'last')}});
+  const w=box.clientWidth,H=250,L=34,R=46,T=12,B=28,top=Math.max(...ms.flatMap(d=>[d.now,d.last])),step=[1,2,5,10].find(k=>top/k<=5)||10,max=Math.ceil(top*1.02/step)*step;
+  const x=i=>L+i*(w-L-R)/(ms.length-1),y=v=>T+(1-v/max)*(H-T-B);
+  const g=s('svg',{viewBox:`0 0 ${w} ${H}`,tabindex:0,role:'img','aria-label':'Monthly premium: '+ms.map(d=>`${d.n} 2026 ${d.now.toFixed(1)}, 2025 ${d.last.toFixed(1)}`).join('; ')});
+  for(let v=0;v<=max;v+=step)g.append(s('line',{x1:L,x2:w-R,y1:y(v),y2:y(v),stroke:'#ebe0cf'}),s('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v));
+  ms.forEach((d,i)=>{if(w>520||ms.length<5||i%2===0)g.append(s('text',{x:x(i),y:H-6,'text-anchor':'middle'},d.n))});
+  const line=k=>ms.map((d,i)=>(i?'L':'M')+x(i)+' '+y(d[k])).join('');
+  g.append(s('path',{d:line('last'),fill:'none',stroke:'#b9aea2','stroke-width':2}),s('path',{d:line('now'),fill:'none',stroke:'#9c5710','stroke-width':2.5}));
+  const e=ms[ms.length-1]; let y1=y(e.now)+4,y2=y(e.last)+4; if(Math.abs(y1-y2)<16){const mid=(y1+y2)/2,d=y1<=y2?-8:8;y1=mid+d;y2=mid-d}
+  g.append(s('text',{class:'v',x:w-R+8,y:y1},'2026'),s('text',{x:w-R+8,y:y2},'2025'));
+  const hair=s('line',{y1:T,y2:H-B,stroke:'#6d6056',visibility:'hidden'}),dot=s('circle',{r:5,fill:'#9c5710',stroke:'#fff','stroke-width':2,visibility:'hidden'});g.append(hair,dot,s('rect',{class:'hit',x:0,y:0,width:w,height:H}));
+  let cur=0;const at=i=>{cur=i;hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(ms[i].now));[hair,dot].forEach(n=>n.setAttribute('visibility','visible'));const r=g.getBoundingClientRect();show(`${ms[i].n}\n${ms[i].now.toFixed(1)}  2026\n${ms[i].last.toFixed(1)}  2025`,r.left+x(i),r.top+y(ms[i].now))};
+  const off=()=>{hide();[hair,dot].forEach(n=>n.setAttribute('visibility','hidden'))};
+  g.onpointermove=ev=>{const r=g.getBoundingClientRect();at(Math.max(0,Math.min(ms.length-1,Math.round((ev.clientX-r.left-L)/((w-L-R)/(ms.length-1))))))};
+  g.onpointerleave=g.onblur=off;g.onfocus=()=>at(cur);g.onkeydown=ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(d){ev.preventDefault();at(Math.max(0,Math.min(ms.length-1,cur+d)))}};
+  box.replaceChildren(g);
+}
+function render(){
+  const [a,b]=$('period').value.split('-').map(Number),ch=$('channel').value;
+  const rows=DATA.filter(r=>r.m>=a&&r.m<b&&(ch==='All channels'||r.ch===ch)),t=metrics(rows);
+  $('scope').textContent=`${$('period').selectedOptions[0].text}, ${ch.toLowerCase()} · Mockup, made-up data`;
+  $('kpis').replaceChildren(...[
+    ['Gross written premium','RM'+t.now.toFixed(1)+'m',sign(t.growth)+' vs 2025',t.growth>=.05],
+    ['Loss ratio',pct(t.loss),'Target: 60% or lower',t.loss<=.6],
+    ['Renewal rate',pct(t.renew),'Target: 80% or higher',t.renew>=.8],
+    ['Claims settlement time',t.days.toFixed(1)+' days','Target: 14 days or fewer',t.days<=14]
+  ].map(([n,v,d,ok])=>{const c=el('section','card kpi');c.append(el('h2','',n),el('b','',v),el('p','',d),el('p','s '+(ok?'ok':'no'),ok?'✓ On target':'! Off target'));return c}));
+  const by=PRODUCTS.map(p=>({name:p.name,...metrics(rows.filter(r=>r.product===p.name))}));
+  trend($('trend'),rows,a,b);
+  const pr=[...by].sort((p,q)=>q.now-p.now);bars($('prem'),pr.map(p=>({name:p.name,v:p.now})),v=>v.toFixed(1),pr[0].now);
+  bars($('loss'),[...by].sort((p,q)=>q.loss-p.loss).map(p=>({name:p.name,v:p.loss})),v=>pct(v,0),Math.max(.8,...by.map(p=>p.loss)),.6);
+  $('rows').replaceChildren(...pr.map(p=>{const r=el('tr'),h=el('th','',p.name);h.scope='row';r.append(h,...[p.now.toFixed(1),sign(p.growth),pct(p.loss),pct(p.renew)].map(v=>el('td','n',v)));return r}));
+}
+$('period').onchange=$('channel').onchange=render;
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,100)});addEventListener('scroll',hide,{passive:true});
+render();
+</script>
+</body>
+</html>

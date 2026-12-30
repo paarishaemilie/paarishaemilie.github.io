@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build an HTML Dashboard Mockup With Claude</title>
+<meta name="description" content="Build an HTML dashboard mockup with Claude so stakeholders can agree on KPIs before you use Power BI or Looker. Includes a prompt and a live example.">
+<link rel="canonical" href="https://paarishaemilie.com/dashboard-mockup-with-claude/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paarisha Emilie">
+<meta property="og:title" content="How to Build an HTML Dashboard Mockup With Claude">
+<meta property="og:description" content="Build an HTML dashboard mockup with Claude so stakeholders can agree on KPIs before you use Power BI or Looker. Includes a prompt and a live example.">
+<meta property="og:url" content="https://paarishaemilie.com/dashboard-mockup-with-claude/">
+<meta property="og:image" content="https://paarishaemilie.com/images/share/insurance-kpi-dashboard-mockup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sample insurance KPI dashboard mockup with premium, loss ratio, renewal rate and claims settlement time">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-30">
+<meta name="author" content="Paarisha Emilie">
+<meta name="theme-color" content="#fffcf5">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=10">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "How to Build an HTML Dashboard Mockup With Claude",
+   "description": "Build an HTML dashboard mockup with Claude so stakeholders can agree on KPIs before you use Power BI or Looker. Includes a prompt and a live example.",
+   "datePublished": "2026-12-30",
+   "image": [
+    "https://paarishaemilie.com/images/share/insurance-kpi-dashboard-mockup.jpg"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://paarishaemilie.com/#person",
+    "name": "Paarisha Emilie",
+    "url": "https://paarishaemilie.com/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://paarishaemilie.com/#person",
+    "name": "Paarisha Emilie",
+    "url": "https://paarishaemilie.com/"
+   },
+   "mainEntityOfPage": "https://paarishaemilie.com/dashboard-mockup-with-claude/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://paarishaemilie.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://paarishaemilie.com/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to Build an HTML Dashboard Mockup With Claude"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="../">Paarisha Emilie</a>
+    <nav aria-label="Main">
+      <a href="../#experience">Experience</a>
+      <a href="../#projects">Projects</a>
+      <a href="../articles/">Articles</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="view read">
+  <nav class="path" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../articles/">Articles</a></li><li><a href="../articles/#data">Data and tools</a></li></ol></nav>
+  <h1>How to Build an HTML Dashboard Mockup With Claude</h1>
+  <p class="meta">By <a href="../" rel="author">Paarisha Emilie</a> · <time datetime="2026-12-30">December 2026</time> · 6 min read</p>
+  <img class="cover" src="../images/insurance-kpi-dashboard-mockup.webp" width="900" height="506" alt="Sample insurance KPI dashboard mockup with premium, loss ratio, renewal rate and claims settlement time" fetchpriority="high">
+  <nav class="toc" aria-label="In this article">
+    <details>
+      <summary>In this article</summary>
+      <ol>
+        <li><a href="#what-is-an-html-dashboard-mockup">What Is an HTML Dashboard Mockup?</a></li>
+        <li><a href="#why-mock-up-a-dashboard-before-using-power-bi-or-looker">Why Mock Up a Dashboard Before Using Power BI or Looker?</a></li>
+        <li><a href="#when-should-you-use-an-html-dashboard">When Should You Use an HTML Dashboard?</a></li>
+        <li><a href="#how-to-build-a-dashboard-mockup-with-claude">How to Build a Dashboard Mockup With Claude</a></li>
+        <li><a href="#how-to-move-the-mockup-into-power-bi-or-looker">How to Move the Mockup Into Power BI or Looker</a></li>
+        <li><a href="#is-it-safe-to-use-claude-for-work-dashboards">Is It Safe to Use Claude for Work Dashboards?</a></li>
+        <li><a href="#what-are-the-limits-of-an-html-mockup">What Are the Limits of an HTML Mockup?</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ol>
+    </details>
+  </nav>
+  <script src="../toc.js?v=2"></script>
+  <div class="body">
+<p>You can build a dashboard mockup with Claude by describing your KPIs and asking for a single HTML file with made-up data. It opens in any browser, so stakeholders can click through it and agree on what they need before you build the real one in Power BI or Looker.</p>
+<p>This guide is for data analysts. I’ll cover when a mockup is worth it, the steps, a prompt you can copy and how to move the design into your BI tool.</p>
+<p>I made an insurance example with Claude Code for this post. All the numbers are made up:</p>
+<p><a class="button dark" href="../insurance-kpi-dashboard/">Open the sample dashboard</a></p>
+<h2 id="what-is-an-html-dashboard-mockup">What Is an HTML Dashboard Mockup?</h2>
+<p>It’s a web page that looks and behaves like a dashboard, but isn’t connected to your real data. It can have KPI cards, charts, tables and working filters, all in one file.</p>
+<p>Claude can show the page next to your chat as an <a href="https://support.claude.com/en/articles/17153992-create-and-use-artifacts">artifact</a>, or save it as a file if you use Claude Code. You don’t need to know HTML to make one, but you do need to know your KPIs well enough to check it.</p>
+<h2 id="why-mock-up-a-dashboard-before-using-power-bi-or-looker">Why Mock Up a Dashboard Before Using Power BI or Looker?</h2>
+<p>It’s hard for stakeholders to describe a dashboard they haven’t seen. Once there’s something on the screen, the feedback becomes specific: “I need this by channel”, or “that’s not how we calculate loss ratio”.</p>
+<p>It’s better to hear that before you’ve built the data model.</p>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">HTML mockup</th><th scope="col">Power BI or Looker</th></tr></thead>
+<tbody>
+<tr><th scope="row">Best for</th><td>Agreeing on KPIs and layout</td><td>Trusted, repeated reporting</td></tr>
+<tr><th scope="row">Data</th><td>Made up</td><td>Connected to your real sources</td></tr>
+<tr><th scope="row">Changes</th><td>Ask in plain English</td><td>Update the model, measures and visuals</td></tr>
+<tr><th scope="row">Refresh</th><td>None</td><td>Scheduled or live</td></tr>
+<tr><th scope="row">Access control</th><td>Basic</td><td>Roles and row-level security</td></tr>
+</tbody>
+</table>
+<h2 id="when-should-you-use-an-html-dashboard">When Should You Use an HTML Dashboard?</h2>
+<table>
+<thead><tr><th scope="col">Situation</th><th scope="col">What I’d do</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stakeholders aren’t sure what they want</th><td>Start with a mockup</td></tr>
+<tr><th scope="row">A new dashboard with several teams involved</th><td>Start with a mockup</td></tr>
+<tr><th scope="row">A one-off question or presentation</th><td>An HTML page may be all you need</td></tr>
+<tr><th scope="row">A small change to an existing report</th><td>Go straight to your BI tool</td></tr>
+<tr><th scope="row">Regular reporting on live or sensitive data</th><td>Use your BI tool</td></tr>
+</tbody>
+</table>
+<p>For ad-hoc work, an HTML page can be the final product if the question won’t come up again. If people start asking for it every month, that’s your sign to build it properly.</p>
+<h2 id="how-to-build-a-dashboard-mockup-with-claude">How to Build a Dashboard Mockup With Claude</h2>
+<h3>1. Start with the decisions, not the charts</h3>
+<p>Ask your stakeholders these questions first:</p>
+<ul>
+<li>What decision will this dashboard help you make?</li>
+<li>Which numbers do you check first?</li>
+<li>What would make you worried, and what would you do next?</li>
+<li>How do you need to split the numbers, such as by product, channel or month?</li>
+</ul>
+<h3>2. Write down each KPI definition</h3>
+<p>Two teams can use the same KPI name and calculate it differently, so agree on this early. Here are the ones in my example:</p>
+<table>
+<thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Example target</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gross written premium</th><td>Total premium on policies written in the period, before reinsurance</td><td>5% growth</td></tr>
+<tr><th scope="row">Loss ratio</th><td>Claims incurred ÷ earned premium</td><td>60% or lower</td></tr>
+<tr><th scope="row">Renewal rate</th><td>Policies renewed ÷ policies due for renewal</td><td>80% or higher</td></tr>
+<tr><th scope="row">Claims settlement time</th><td>Average days from notification to final payment</td><td>14 days or fewer</td></tr>
+</tbody>
+</table>
+<p>I put this table at the bottom of the mockup too, so stakeholders review the definitions along with the design.</p>
+<h3>3. Use made-up data</h3>
+<p>Ask Claude to create realistic sample data. Don’t paste in customer details, policy records or confidential figures, as you don’t need them to test a layout.</p>
+<p>Label the page clearly as a mockup. Someone may take a screenshot, and you don’t want made-up numbers treated as real ones.</p>
+<h3>4. Give Claude a clear prompt</h3>
+<p>Copy this and change the details to suit your project:</p>
+<pre><code>Build a dashboard mockup as a single HTML file.
+
+Audience: the head of underwriting and the distribution team
+Decision it supports: which products and channels need attention
+
+KPIs and definitions:
+- Gross written premium: total premium written, vs last year
+- Loss ratio: claims incurred ÷ earned premium, target 60% or lower
+- Renewal rate: policies renewed ÷ policies due, target 80% or higher
+- Claims settlement time: average days, target 14 or fewer
+
+Layout:
+- Period and channel filters at the top that update everything
+- Four KPI cards showing if each one is on target
+- Line chart of monthly premium, this year vs last year
+- Bar charts of premium and loss ratio by product
+- A detail table and a KPI definitions table at the bottom
+
+Rules:
+- Use made-up data and label the page as a mockup
+- Only use charts that are standard in Power BI
+- Make it readable on a phone</code></pre>
+<p>If you’re using Looker, change the Power BI line. It stops you from promising a design that’s difficult to rebuild later.</p>
+<h3>5. Check it, then refine it</h3>
+<p>Claude can make mistakes, so test the mockup before you share it. Change every filter, check that the totals add up and compare each calculation with your definition.</p>
+<p>Then ask for changes one at a time, such as “show loss ratio by product as bars, with the target marked”:</p>
+<img src="../images/insurance-loss-ratio-chart-mockup.webp" width="900" height="246" loading="lazy" alt="Mockup bar charts of insurance premium by product and loss ratio by product with a 60% target line">
+<h3>6. Review it with your stakeholders</h3>
+<p>Let them use it without explaining it first, then ask:</p>
+<ul>
+<li>What do you notice first?</li>
+<li>What’s missing, and what would you never look at?</li>
+<li>Do these definitions match how your team works?</li>
+<li>Who else needs to agree before we build it?</li>
+</ul>
+<p>Write down what was agreed. The final mockup and the definitions table become your build requirements, which you can write up in a <a href="../create-brd-with-claude/">BRD with Claude</a>.</p>
+<h2 id="how-to-move-the-mockup-into-power-bi-or-looker">How to Move the Mockup Into Power BI or Looker</h2>
+<p>You’ll need to rebuild it, as the HTML page doesn’t convert into a BI report. But by now, most of the design decisions are made:</p>
+<table>
+<thead><tr><th scope="col">In the mockup</th><th scope="col">In Power BI</th><th scope="col">In Looker</th></tr></thead>
+<tbody>
+<tr><th scope="row">KPI definitions</th><td>Measures in DAX</td><td>Measures in LookML</td></tr>
+<tr><th scope="row">KPI cards</th><td>Card visuals</td><td>Single value charts</td></tr>
+<tr><th scope="row">Filters</th><td>Slicers</td><td>Dashboard filters</td></tr>
+<tr><th scope="row">Charts</th><td>Line and bar charts</td><td>Line and bar charts</td></tr>
+<tr><th scope="row">Detail table</th><td>Table or matrix</td><td>Table</td></tr>
+<tr><th scope="row">Made-up data</th><td>Your semantic model</td><td>Your LookML model</td></tr>
+</tbody>
+</table>
+<p>For example, the loss ratio definition becomes this DAX measure in Power BI:</p>
+<pre><code>Loss Ratio =
+DIVIDE ( [Claims Incurred], [Earned Premium] )</code></pre>
+<p>And this measure in LookML, once claims incurred and earned premium are set up as measures:</p>
+<pre><code>measure: loss_ratio {
+  type: number
+  sql: 1.0 * ${claims_incurred} / NULLIF(${earned_premium}, 0) ;;
+  value_format_name: percent_1
+}</code></pre>
+<p>Compare the finished dashboard with a trusted report before you launch it. The mockup only proves the design, not the data.</p>
+<p>If you use Google’s free tool instead, note that Looker Studio went back to its old name, <a href="https://docs.cloud.google.com/data-studio/welcome">Data Studio</a>, in 2026. It’s a separate product from Looker. My <a href="../google-cloud-data-analytics-review/">Google Cloud certificate review</a> covers where I learned Looker.</p>
+<h2 id="is-it-safe-to-use-claude-for-work-dashboards">Is It Safe to Use Claude for Work Dashboards?</h2>
+<p>Check your company’s AI policy first, even with made-up data. KPI names, targets and product plans can be confidential too.</p>
+<ul>
+<li>Use the AI tools and accounts your company has approved.</li>
+<li>Keep real customer, policy and claims data out of the prompt.</li>
+<li>Check who can open the page before you share a link.</li>
+</ul>
+<h2 id="what-are-the-limits-of-an-html-mockup">What Are the Limits of an HTML Mockup?</h2>
+<ul>
+<li><strong>It can look finished.</strong> Tell stakeholders that the real build still needs data work and testing.</li>
+<li><strong>It doesn’t test your data.</strong> A KPI may be easy to draw but hard to calculate, so check your sources early.</li>
+<li><strong>It can grow too much.</strong> Stop once everyone agrees on the KPIs and layout.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>An HTML mockup gives stakeholders something to react to before you spend time on the real build. Start with one decision, a few KPIs and made-up data, then rebuild the agreed version in Power BI or Looker.</p>
+<p>Try the <a href="../insurance-kpi-dashboard/">sample insurance dashboard</a>. If you’re working on something similar, <a href="../#contact">I’d love to hear about it</a>.</p>
+  </div>
+  <aside class="author" aria-label="About the author">
+    <img src="../images/paarisha-emilie-small.webp" width="72" height="72" loading="lazy" alt="">
+    <p><strong>Paarisha Emilie</strong> is a data analyst in Kuala Lumpur and a former underwriter. <a href="../">More about me</a></p>
+  </aside>
+  <nav class="related" aria-labelledby="related">
+    <h2 id="related">Read next</h2>
+    <ul>
+      <li><a href="../create-brd-with-claude/"><img src="../images/thumbs/insurance-brd-example.webp" width="320" height="180" loading="lazy" alt=""><span><strong>How to Create a BRD With Claude</strong><span class="meta">9 min read</span></span></a></li>
+      <li><a href="../google-cloud-data-analytics-review/"><img src="../images/thumbs/google-cloud-data-analytics-certificate.webp" width="320" height="180" loading="lazy" alt=""><span><strong>Google Cloud Data Analytics Certificate Review: Is It Worth Your Time?</strong><span class="meta">5 min read</span></span></a></li>
+      <li><a href="../insurance-mcq-generator-project/"><img src="../images/thumbs/ai-mcq-generator-insurance-exams.webp" width="320" height="180" loading="lazy" alt=""><span><strong>How I Built an AI MCQ Generator for Insurance Exams with Gemini and LangChain</strong><span class="meta">5 min read</span></span></a></li>
+    </ul>
+  </nav>
+  <p class="end"><a class="button" href="../articles/">All articles</a> <a class="button dark" href="../#contact">Get in touch</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap"><div>
+    <span>© 2026 Paarisha Emilie</span>
+    <nav aria-label="Footer">
+      <a href="../articles/">All articles</a>
+      <a href="../insurance-quiz/">Insurance practice quiz</a>
+      <a href="../dashboard-mockup-with-claude/">Dashboard mockup guide</a>
+      <a href="../amii-level-1-my-experience-learnings/">AAII Level 1 guide</a>
+      <a href="../mnrb-scholarship-interview-personal-experience/">MNRB scholarship guide</a>
+    </nav>
+  </div></div>
+</footer>
+</body>
+</html>

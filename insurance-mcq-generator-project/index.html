@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Built an AI MCQ Generator for Insurance Exams</title>
+<meta name="description" content="How I built an AI quiz generator for insurance exams with Python, LangChain, Gemini, Chroma and Streamlit, from reading PDFs to marking answers.">
+<link rel="canonical" href="https://paarishaemilie.com/insurance-mcq-generator-project/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paarisha Emilie">
+<meta property="og:title" content="How I Built an AI MCQ Generator for Insurance Exams">
+<meta property="og:description" content="How I built an AI quiz generator for insurance exams with Python, LangChain, Gemini, Chroma and Streamlit, from reading PDFs to marking answers.">
+<meta property="og:url" content="https://paarishaemilie.com/insurance-mcq-generator-project/">
+<meta property="og:image" content="https://paarishaemilie.com/images/share/ai-mcq-generator-insurance-exams.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI quiz generator app with fields for the API key, subject and chapter">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2025-07-15">
+<meta property="article:modified_time" content="2026-12-30">
+<meta name="author" content="Paarisha Emilie">
+<meta name="theme-color" content="#fffcf5">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=10">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "How I Built an AI MCQ Generator for Insurance Exams with Gemini and LangChain",
+   "description": "How I built an AI quiz generator for insurance exams with Python, LangChain, Gemini, Chroma and Streamlit, from reading PDFs to marking answers.",
+   "datePublished": "2025-07-15",
+   "dateModified": "2026-12-30",
+   "image": [
+    "https://paarishaemilie.com/images/share/ai-mcq-generator-insurance-exams.jpg"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://paarishaemilie.com/#person",
+    "name": "Paarisha Emilie",
+    "url": "https://paarishaemilie.com/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://paarishaemilie.com/#person",
+    "name": "Paarisha Emilie",
+    "url": "https://paarishaemilie.com/"
+   },
+   "mainEntityOfPage": "https://paarishaemilie.com/insurance-mcq-generator-project/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://paarishaemilie.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://paarishaemilie.com/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How I Built an AI MCQ Generator for Insurance Exams with Gemini and LangChain"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="../">Paarisha Emilie</a>
+    <nav aria-label="Main">
+      <a href="../#experience">Experience</a>
+      <a href="../#projects">Projects</a>
+      <a href="../articles/">Articles</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="view read">
+  <nav class="path" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../articles/">Articles</a></li><li><a href="../articles/#data">Data and tools</a></li></ol></nav>
+  <h1>How I Built an AI MCQ Generator for Insurance Exams with Gemini and LangChain</h1>
+  <p class="meta">By <a href="../" rel="author">Paarisha Emilie</a> · <time datetime="2025-07-15">July 2025</time> · Updated <time datetime="2026-12-30">December 2026</time> · 5 min read</p>
+  <img class="cover" src="../images/ai-mcq-generator-insurance-exams.webp" width="900" height="506" alt="AI quiz generator app with fields for the API key, subject and chapter" fetchpriority="high">
+  <nav class="toc" aria-label="In this article">
+    <details>
+      <summary>In this article</summary>
+      <ol>
+        <li><a href="#what-does-the-ai-mcq-generator-do">What Does the AI MCQ Generator Do?</a></li>
+        <li><a href="#how-does-it-work">How Does It Work?</a></li>
+        <li><a href="#how-i-deployed-it-on-render">How I Deployed It on Render</a></li>
+        <li><a href="#why-i-built-it-for-insurance-students">Why I Built It for Insurance Students</a></li>
+        <li><a href="#what-tech-stack-did-i-use">What Tech Stack Did I Use?</a></li>
+        <li><a href="#what-i-would-improve">What I Would Improve</a></li>
+        <li><a href="#try-my-insurance-quiz">Try My Insurance Quiz</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ol>
+    </details>
+  </nav>
+  <script src="../toc.js?v=2"></script>
+  <div class="body">
+<p><strong>Update, December 2026:</strong> The AI app in this post is no longer online. You can try my <a href="../insurance-quiz/">practice quiz for insurance exam 301</a> instead.</p>
+<p>I built an AI-powered web app that turns insurance textbooks into multiple-choice quizzes, using Python, LangChain, Google’s Gemini API and Streamlit. It was made for the <a href="../amii-level-1-my-experience-learnings/">AAII Level 1</a> and Level 2 exams.</p>
+<p>This post explains how it works, from reading a PDF to generating and marking the questions, and what I’d improve.</p>
+<h2 id="what-does-the-ai-mcq-generator-do">What Does the AI MCQ Generator Do?</h2>
+<p>The AAII MCQ Generator takes in a selected textbook (stored securely), extracts the content for a chosen chapter, and uses Google Gemini 2.0 Flash to generate 10 multiple-choice questions — complete with four answer options, the correct answer, explanations, and page-source references.</p>
+<p>All questions are displayed in an interactive quiz format where users can test their knowledge and receive instant feedback and scoring.</p>
+<p>This tool is designed to help insurance students, trainers, and professionals revise efficiently by turning static PDFs into dynamic, personalized assessments.</p>
+<p>Users only need their Gemini API key and can choose from multiple subjects and chapters.</p>
+<h2 id="how-does-it-work">How Does It Work?</h2>
+<p>The core of this app lies in combining data science concepts like semantic search, embeddings, and prompt engineering into an intuitive frontend powered by Streamlit. Here’s a high-level breakdown:</p>
+<img src="../images/mcq-generator-workflow.webp" width="900" height="1350" loading="lazy" alt="Workflow of the quiz app, from PDF parsing and text chunking to embeddings, filtering and prompts sent to Gemini">
+<h3>1. PDF Parsing and Chapter Detection</h3>
+<p>Using PyMuPDF (fitz), the app scans each insurance textbook to extract its table of contents and chapter page ranges. This allows precise targeting of chapter-specific content for revision.</p>
+<h3>2. Text Chunking</h3>
+<p>The content is split into overlapping chunks using LangChain’s RecursiveCharacterTextSplitter. This ensures the text remains within the context limits of the LLM while preserving semantic meaning.</p>
+<h3>3. Embedding Creation</h3>
+<p>Each chunk is converted into a high-dimensional vector using Google’s embedding-001 model. These vectors represent the semantic content of each section of the textbook.</p>
+<h3>4. Vector Store Indexing with Chroma</h3>
+<p>The embeddings are stored in a persistent vector database (Chroma). When a user selects a chapter, the app performs a semantic search to retrieve only the most relevant chunks.</p>
+<h3>5. Filtering by Chapter Metadata</h3>
+<p>Results from the vectorstore are filtered by page range to ensure that only the relevant chapter content is passed to the language model for MCQ generation.</p>
+<h3>6. Prompt Engineering and LLM Generation</h3>
+<p>A structured prompt is created and sent to the Gemini 2.0 Flash API via a REST call. The prompt instructs the model to generate 10 high-quality questions, with formatted output including answer options, explanations, and textbook page numbers.</p>
+<h3>7. Question Parsing and User Interface</h3>
+<p>The model’s response is parsed using regular expressions and displayed in a clean quiz format using Streamlit. Users can select answers, submit, and immediately see their score, correct answers, explanations, and sources.</p>
+<h2 id="how-i-deployed-it-on-render">How I Deployed It on Render</h2>
+<p>To make this tool publicly accessible, I deployed the app on <a href="https://render.com/">Render</a>.</p>
+<p>The Streamlit frontend runs as a web service, and the app pulls textbooks from a private GitHub repository to protect copyrighted content.</p>
+<p>The vector databases for each subject are saved on the server and reused across sessions to optimize performance.</p>
+<p>No user data is stored, and all MCQ generation runs in real time based on the Gemini API key the user provides.</p>
+<h2 id="why-i-built-it-for-insurance-students">Why I Built It for Insurance Students</h2>
+<p>Many insurance certification students struggle to prepare due to the dense, technical nature of their reading materials. This project transforms that experience by giving learners the power to:</p>
+<ul>
+<li>Generate personalized quizzes instantly from their textbooks</li>
+<li>Receive explanations and sources for each question</li>
+<li>Target specific chapters instead of studying blindly</li>
+</ul>
+<p>More importantly, it brings together data science, natural language processing, and user-centered design into a practical EdTech solution.</p>
+<h2 id="what-tech-stack-did-i-use">What Tech Stack Did I Use?</h2>
+<div class="scroll"><table><tbody><tr><td><strong>Component</strong></td><td><strong>Tool/Service</strong></td></tr><tr><td>Frontend</td><td>Streamlit</td></tr><tr><td>LLM API</td><td>Gemini 2.0 Flash (Google Generative AI)</td></tr><tr><td>Embedding Model</td><td>models/embedding-001 (Gemini)</td></tr><tr><td>Vector Database</td><td>Chroma</td></tr><tr><td>PDF Processing</td><td>PyMuPDF (fitz)</td></tr><tr><td>Hosting</td><td>Render (Web Service)</td></tr><tr><td>Storage</td><td>Private GitHub Repo (Textbooks, Vector DB)</td></tr></tbody></table></div>
+<h2 id="what-i-would-improve">What I Would Improve</h2>
+<p>While the AAII MCQ Generator is already a powerful revision tool, there’s still plenty of room to enhance both its performance and features for a better user experience.</p>
+<p>One current limitation is that the app may take a little time to load when you first select a subject — especially if the vector database (Chroma) for that textbook is being created or reloaded. This happens because the app processes and indexes the entire textbook on the fly if it hasn’t already been cached. While this ensures accuracy, it can slow down the experience. A few ways to improve this include:</p>
+<ul>
+<li>Pre-building and storing vector databases during deployment</li>
+<li>Offloading vectorization to a background worker or separate microservice</li>
+<li>Switching to cloud-hosted vector stores (e.g., Pinecone or MongoDB Atlas Vector Search) for faster retrieval</li>
+</ul>
+<p>Beyond performance, here are several feature upgrades that can be implemented:</p>
+<ul>
+<li><strong>Export Options:</strong> Let users download quizzes as PDFs or CSVs for offline practice or printing</li>
+<li><strong>Progress Tracking:</strong> Add the ability to save user results and show performance trends over time</li>
+<li><strong>LLM Flexibility:</strong> Integrate additional LLMs like Claude, GPT-4o, or Mistral to allow model comparison</li>
+<li><strong>Cross-Domain Support:</strong> Extend the platform to support other industries like law, medicine, and finance — any subject with dense reading material and the need for comprehension-based assessment</li>
+</ul>
+<p>The core infrastructure is already flexible and modular, making it easy to scale the app across both verticals and learners.</p>
+<h2 id="try-my-insurance-quiz">Try My Insurance Quiz</h2>
+<p>The AI app is offline, but you can try my <a href="../insurance-quiz/">free practice quiz for insurance exam 301</a>. It doesn’t need a Gemini API key.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>This project was a blend of everything I love: AI, data science, insurance education, and meaningful user experience. If you’re building in this space, whether for education, AI tools, or domain-specific learning, I’d love to <a href="../#contact">connect</a>.</p>
+<p>Together, we can build a future where knowledge is more accessible, personalized, and intelligent.</p>
+  </div>
+  <aside class="author" aria-label="About the author">
+    <img src="../images/paarisha-emilie-small.webp" width="72" height="72" loading="lazy" alt="">
+    <p><strong>Paarisha Emilie</strong> is a data analyst in Kuala Lumpur and a former underwriter. <a href="../">More about me</a></p>
+  </aside>
+  <nav class="related" aria-labelledby="related">
+    <h2 id="related">Read next</h2>
+    <ul>
+      <li><a href="../dashboard-mockup-with-claude/"><img src="../images/thumbs/insurance-kpi-dashboard-mockup.webp" width="320" height="180" loading="lazy" alt=""><span><strong>How to Build an HTML Dashboard Mockup With Claude</strong><span class="meta">6 min read</span></span></a></li>
+      <li><a href="../general-assembly-python-bootcamp-review/"><img src="../images/thumbs/general-assembly-python-bootcamp.webp" width="320" height="180" loading="lazy" alt=""><span><strong>General Assembly Python Bootcamp Review: Cost, Syllabus and Final Project</strong><span class="meta">5 min read</span></span></a></li>
+      <li><a href="../amii-level-1-my-experience-learnings/"><img src="../images/thumbs/amii-aaii-level-1-study.webp" width="320" height="180" loading="lazy" alt=""><span><strong>AAII Level 1 (formerly AMII): My Experience, Fees and Subjects</strong><span class="meta">4 min read</span></span></a></li>
+    </ul>
+  </nav>
+  <p class="end"><a class="button" href="../articles/">All articles</a> <a class="button dark" href="../#contact">Get in touch</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap"><div>
+    <span>© 2026 Paarisha Emilie</span>
+    <nav aria-label="Footer">
+      <a href="../articles/">All articles</a>
+      <a href="../insurance-quiz/">Insurance practice quiz</a>
+      <a href="../dashboard-mockup-with-claude/">Dashboard mockup guide</a>
+      <a href="../amii-level-1-my-experience-learnings/">AAII Level 1 guide</a>
+      <a href="../mnrb-scholarship-interview-personal-experience/">MNRB scholarship guide</a>
+    </nav>
+  </div></div>
+</footer>
+</body>
+</html>

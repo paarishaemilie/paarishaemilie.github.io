@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Create a BRD With Claude</title>
+<meta name="description" content="Create a business requirements document (BRD) with Claude for a data project. Includes prompts and a worked insurance example with KPIs, data and tests.">
+<link rel="canonical" href="https://paarishaemilie.com/create-brd-with-claude/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paarisha Emilie">
+<meta property="og:title" content="How to Create a BRD With Claude">
+<meta property="og:description" content="Create a business requirements document (BRD) with Claude for a data project. Includes prompts and a worked insurance example with KPIs, data and tests.">
+<meta property="og:url" content="https://paarishaemilie.com/create-brd-with-claude/">
+<meta property="og:image" content="https://paarishaemilie.com/images/share/insurance-brd-example.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Example business requirements document for a motor insurance renewal dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-30">
+<meta name="author" content="Paarisha Emilie">
+<meta name="theme-color" content="#fffcf5">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=10">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "How to Create a BRD With Claude",
+   "description": "Create a business requirements document (BRD) with Claude for a data project. Includes prompts and a worked insurance example with KPIs, data and tests.",
+   "datePublished": "2026-12-30",
+   "image": [
+    "https://paarishaemilie.com/images/share/insurance-brd-example.jpg"
+   ],
+   "author": {
+    "@type": "Person",
+    "@id": "https://paarishaemilie.com/#person",
+    "name": "Paarisha Emilie",
+    "url": "https://paarishaemilie.com/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://paarishaemilie.com/#person",
+    "name": "Paarisha Emilie",
+    "url": "https://paarishaemilie.com/"
+   },
+   "mainEntityOfPage": "https://paarishaemilie.com/create-brd-with-claude/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://paarishaemilie.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://paarishaemilie.com/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to Create a BRD With Claude"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="../">Paarisha Emilie</a>
+    <nav aria-label="Main">
+      <a href="../#experience">Experience</a>
+      <a href="../#projects">Projects</a>
+      <a href="../articles/">Articles</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="view read">
+  <nav class="path" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../articles/">Articles</a></li><li><a href="../articles/#data">Data and tools</a></li></ol></nav>
+  <h1>How to Create a BRD With Claude</h1>
+  <p class="meta">By <a href="../" rel="author">Paarisha Emilie</a> · <time datetime="2026-12-30">December 2026</time> · 9 min read</p>
+  <img class="cover" src="../images/insurance-brd-example.webp" width="900" height="506" alt="Example business requirements document for a motor insurance renewal dashboard" fetchpriority="high">
+  <nav class="toc" aria-label="In this article">
+    <details>
+      <summary>In this article</summary>
+      <ol>
+        <li><a href="#what-is-a-brd">What Is a BRD?</a></li>
+        <li><a href="#why-do-insurance-data-projects-need-a-clear-brd">Why Do Insurance Data Projects Need a Clear BRD?</a></li>
+        <li><a href="#steps">5 Steps to Write Your BRD</a></li>
+        <li><a href="#brd-example-motor-renewal-dashboard">BRD Example: Motor Renewal Dashboard</a></li>
+        <li><a href="#how-to-turn-the-brd-into-tests">How to Turn the BRD Into Tests</a></li>
+        <li><a href="#other-insurance-data-projects-you-can-use-this-for">Other Insurance Data Projects You Can Use This For</a></li>
+        <li><a href="#what-should-you-check-before-sharing-it">What Should You Check Before Sharing It?</a></li>
+        <li><a href="#can-claude-write-a-brd-on-its-own">Can Claude Write a BRD on Its Own?</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ol>
+    </details>
+  </nav>
+  <script src="../toc.js?v=2"></script>
+  <div class="body">
+<p>To create a BRD with Claude, give it your meeting notes, ask it to interview you about what’s missing, then have it draft the document in a set structure. Your job is to check the definitions, because one unclear term can leave two teams with different numbers.</p>
+<p>In this guide, I’ll build a BRD for a motor renewal dashboard from start to finish. You’ll get four prompts to copy and examples of KPIs, data requirements and tests. The insurer and all the numbers are made up.</p>
+<h2 id="what-is-a-brd">What Is a BRD?</h2>
+<p>A business requirements document (BRD) explains what a business needs from a project and why. It gives everyone one version to agree on before the work starts.</p>
+<p>For a data project, I’d include:</p>
+<table>
+<thead><tr><th scope="col">Section</th><th scope="col">Question it answers</th></tr></thead>
+<tbody>
+<tr><th scope="row">Business need</th><td>What problem are we solving?</td></tr>
+<tr><th scope="row">Scope</th><td>What’s included, and what isn’t?</td></tr>
+<tr><th scope="row">Stakeholders</th><td>Who uses it, and who approves it?</td></tr>
+<tr><th scope="row">KPI definitions</th><td>How exactly is each number calculated?</td></tr>
+<tr><th scope="row">Requirements</th><td>What must it do?</td></tr>
+<tr><th scope="row">Data requirements</th><td>Which fields do we need, and from where?</td></tr>
+<tr><th scope="row">Tests</th><td>How will we know it’s right?</td></tr>
+<tr><th scope="row">Open questions</th><td>What hasn’t been decided yet?</td></tr>
+</tbody>
+</table>
+<p>A functional requirements document (FRD) goes further into how the solution will work. On smaller projects, the two are often combined.</p>
+<h2 id="why-do-insurance-data-projects-need-a-clear-brd">Why Do Insurance Data Projects Need a Clear BRD?</h2>
+<p>The same word can mean different things to different teams. A request that sounds simple often hides several decisions:</p>
+<table>
+<thead><tr><th scope="col">What a stakeholder says</th><th scope="col">What you need to ask</th></tr></thead>
+<tbody>
+<tr><th scope="row">“Show me the loss ratio”</th><td>Is it paid or incurred claims? By accident year or underwriting year? Before or after reinsurance?</td></tr>
+<tr><th scope="row">“I want premium by channel”</th><td>Is it written or earned premium? How are refunds and policy changes counted?</td></tr>
+<tr><th scope="row">“How many active policies do we have?”</th><td>Active on which date? Is a fleet policy counted once, or per vehicle?</td></tr>
+<tr><th scope="row">“How fast do we settle claims?”</th><td>From the accident date or the date it was reported? Until approval or final payment?</td></tr>
+<tr><th scope="row">“Make it real time”</th><td>What decision needs it? Would a daily update be enough?</td></tr>
+</tbody>
+</table>
+<p>If you leave these open, two reports can show different numbers and both can be “right”.</p>
+<h2 id="steps">5 Steps to Write Your BRD</h2>
+<h3>1. Gather your notes</h3>
+<p>Collect the original request, meeting notes and any existing report. For this example, the request is:</p>
+<blockquote><p>“Our motor renewal rate is dropping, but underwriting, distribution and finance all have different numbers. Can we get one dashboard?”</p></blockquote>
+<p>Remove customer names, policy numbers and confidential figures before you paste anything. Claude needs to understand the problem, not see your real data.</p>
+<h3>2. Ask Claude to interview you first</h3>
+<p>If you ask for a BRD straight away, Claude may fill the gaps with guesses. Ask for questions first:</p>
+<pre><code>You are a business analyst on an insurance data team.
+I need a BRD for this request: [paste the request and your notes]
+
+Don't write the BRD yet. First, ask me the questions you need
+answered, grouped by:
+- The decision this will support
+- KPI definitions and exceptions
+- Users and access
+- Data sources and quality
+- Scope and deadlines
+
+Ask up to five questions at a time. If I don't know an answer,
+add it to a list of open questions for my stakeholders.</code></pre>
+<p>For the renewal request, useful questions would be:</p>
+<ul>
+<li>If a customer renews two weeks after the expiry date, does that count as renewed?</li>
+<li>Do we include policies that we chose not to renew?</li>
+<li>What happens if a customer sells the car and cancels mid-term?</li>
+<li>If the customer moves from an agent to online, which channel gets the renewal?</li>
+</ul>
+<p>Take the ones you can’t answer back to your stakeholders. Don’t let Claude decide them for you.</p>
+<h3>3. Draft the BRD</h3>
+<p>Once you have the answers, use this prompt:</p>
+<pre><code>Write the BRD using only my answers and notes.
+
+Sections:
+1. Business need and objective
+2. In scope and out of scope
+3. Stakeholders and what each one needs
+4. KPI definitions, with formula, inclusions and exclusions
+5. Requirements, each with an ID, priority and acceptance criteria
+6. Data requirements: field, purpose and quality rule
+7. Assumptions, risks and open questions
+
+Rules:
+- Use plain English
+- Make every requirement testable
+- Write "To be confirmed" where I haven't given you an answer
+- List any assumptions separately. Don't hide them in the text</code></pre>
+<h3>4. Ask Claude to find the gaps</h3>
+<p>Next, get Claude to challenge the draft:</p>
+<pre><code>Review this BRD as three people:
+1. A head of underwriting who will use the numbers
+2. A data engineer who has to build it
+3. A tester who wants to prove it's wrong
+
+For each person, list unclear terms, missing exceptions and
+requirements that can't be tested. Don't rewrite the BRD.</code></pre>
+<h3>5. Review it with your stakeholders</h3>
+<p>Go through the KPI definitions and open questions together, and record who approved what. If they’re struggling to picture the result, show them an <a href="../dashboard-mockup-with-claude/">HTML dashboard mockup</a> next to the BRD.</p>
+<h2 id="brd-example-motor-renewal-dashboard">BRD Example: Motor Renewal Dashboard</h2>
+<p>Here’s what the main sections could look like for this request.</p>
+<h3>Business need and scope</h3>
+<ul>
+<li><strong>Need</strong>: Three teams report different motor renewal rates, so managers can’t agree on where customers are being lost.</li>
+<li><strong>Objective</strong>: Give all teams one renewal rate, updated daily, so they can follow up before policies expire.</li>
+<li><strong>In scope</strong>: Private car policies sold through agents, brokers and direct channels.</li>
+<li><strong>Out of scope</strong>: Fleet policies, motorcycles and predicting which customers will leave.</li>
+</ul>
+<h3>Stakeholders</h3>
+<table>
+<thead><tr><th scope="col">Team</th><th scope="col">What they need</th></tr></thead>
+<tbody>
+<tr><th scope="row">Underwriting</th><td>Renewal rate by claims history and vehicle age</td></tr>
+<tr><th scope="row">Distribution</th><td>Policies to follow up, by agent and branch</td></tr>
+<tr><th scope="row">Finance</th><td>Renewed premium that matches the monthly figures</td></tr>
+<tr><th scope="row">Management</th><td>One overall trend, compared with last year</td></tr>
+</tbody>
+</table>
+<h3>KPI definition</h3>
+<table>
+<thead><tr><th scope="col">Renewal rate</th><th scope="col">Agreed definition</th></tr></thead>
+<tbody>
+<tr><th scope="row">Formula</th><td>Policies renewed ÷ policies due for renewal</td></tr>
+<tr><th scope="row">Due for renewal</th><td>Private car policies with an expiry date in the month</td></tr>
+<tr><th scope="row">Counted as renewed</th><td>New cover starts within 30 days of the expiry date</td></tr>
+<tr><th scope="row">Excluded</th><td>Policies cancelled before expiry, and policies the insurer chose not to renew</td></tr>
+<tr><th scope="row">Reported by</th><td>Expiry month, not the month the customer paid</td></tr>
+<tr><th scope="row">Owner</th><td>Head of Distribution</td></tr>
+</tbody>
+</table>
+<h3>Requirements</h3>
+<table>
+<thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Priority</th><th scope="col">Acceptance criteria</th></tr></thead>
+<tbody>
+<tr><th scope="row">R1</th><td>Show the renewal rate by expiry month, channel and region</td><td>Must have</td><td>Totals match the agreed test file</td></tr>
+<tr><th scope="row">R2</th><td>List policies that expire in the next 60 days and aren’t renewed yet</td><td>Must have</td><td>Renewed policies drop off after the next daily update</td></tr>
+<tr><th scope="row">R3</th><td>Compare the renewal rate for policies with and without a claim</td><td>Should have</td><td>Claim status uses the 12 months before expiry</td></tr>
+<tr><th scope="row">R4</th><td>Limit branch managers to their own branch</td><td>Must have</td><td>A test user from Branch A can’t see Branch B</td></tr>
+</tbody>
+</table>
+<h3>Data requirements</h3>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Why it’s needed</th><th scope="col">Quality rule</th></tr></thead>
+<tbody>
+<tr><th scope="row">Policy number</th><td>Count each policy once</td><td>Unique and never blank</td></tr>
+<tr><th scope="row">Expiry date</th><td>Find policies due</td><td>On or after the start date</td></tr>
+<tr><th scope="row">Previous policy number</th><td>Link a renewal to the old policy</td><td>Must exist in the policy table</td></tr>
+<tr><th scope="row">Policy status</th><td>Apply the exclusions</td><td>Only uses the agreed status codes</td></tr>
+<tr><th scope="row">Channel and branch</th><td>Filter and control access</td><td>Matches the current agent list</td></tr>
+<tr><th scope="row">Written premium</th><td>Report renewed premium</td><td>Matches finance within 0.5%</td></tr>
+</tbody>
+</table>
+<p>Customer names and IC numbers aren’t on the list. The dashboard doesn’t need them, so they shouldn’t be requested.</p>
+<h3>Open questions</h3>
+<ul>
+<li>Which channel gets the renewal if a customer switches from an agent to online?</li>
+<li>Does a change of vehicle at renewal still count as a renewal?</li>
+<li>Can the 30-day window be backdated for reports that were already published?</li>
+</ul>
+<h2 id="how-to-turn-the-brd-into-tests">How to Turn the BRD Into Tests</h2>
+<p>A good definition can be tested with a few rows. Ask Claude for a small set of made-up policies that covers every rule:</p>
+<pre><code>Using the renewal rate definition in this BRD, create a test table
+of 11 made-up motor policies expiring in June 2026. Include on-time
+renewals, a late renewal after 30 days, a lapsed policy, a mid-term
+cancellation and a policy the insurer declined.
+
+Show the expected renewal rate and explain why each policy is
+included or excluded.</code></pre>
+<p>I tested the definition with a set like this:</p>
+<table>
+<thead><tr><th scope="col">Step</th><th scope="col">Policies</th></tr></thead>
+<tbody>
+<tr><th scope="row">Policies expiring in June</th><td>11</td></tr>
+<tr><th scope="row">Less: cancelled mid-term</th><td>1</td></tr>
+<tr><th scope="row">Less: insurer chose not to renew</th><td>1</td></tr>
+<tr><th scope="row">Policies due for renewal</th><td>9</td></tr>
+<tr><th scope="row">Renewed within 30 days</th><td>7</td></tr>
+<tr><th scope="row">Renewal rate</th><td>77.8%</td></tr>
+</tbody>
+</table>
+<p>The other two were a customer who renewed 45 days late and one who didn’t renew at all. Without the agreed rules, you could also count 8 out of 11 and report 72.7%. The data is the same, but the answer is different.</p>
+<p>Here’s the SQL behind it:</p>
+<pre><code>SELECT
+  COUNT(*) AS policies_due,
+  SUM(CASE WHEN DATEDIFF(day, expiry_date, renewed_start_date) &lt;= 30
+      THEN 1 ELSE 0 END) AS policies_renewed,
+  ROUND(100.0 * SUM(CASE
+      WHEN DATEDIFF(day, expiry_date, renewed_start_date) &lt;= 30
+      THEN 1 ELSE 0 END) / COUNT(*), 1) AS renewal_rate
+FROM motor_policies
+WHERE expiry_date BETWEEN '2026-06-01' AND '2026-06-30'
+  AND policy_status NOT IN ('Cancelled', 'Declined');</code></pre>
+<p>This uses SQL Server date functions, so adjust <code>DATEDIFF</code> for your own database.</p>
+<h2 id="other-insurance-data-projects-you-can-use-this-for">Other Insurance Data Projects You Can Use This For</h2>
+<table>
+<thead><tr><th scope="col">Project</th><th scope="col">What the BRD must settle</th></tr></thead>
+<tbody>
+<tr><th scope="row">Claims settlement dashboard</th><td>When the clock starts and stops, and how reopened claims are treated</td></tr>
+<tr><th scope="row">Loss ratio report</th><td>Claims basis, premium basis, and how large losses are shown</td></tr>
+<tr><th scope="row">Agent performance report</th><td>Who gets credit when an agent leaves or a policy is transferred</td></tr>
+<tr><th scope="row">Policy system migration</th><td>Which old fields map to which new ones, and what to do with missing values</td></tr>
+<tr><th scope="row">Fraud referral list</th><td>What triggers a referral, who reviews it, and how false alarms are recorded</td></tr>
+</tbody>
+</table>
+<h2 id="what-should-you-check-before-sharing-it">What Should You Check Before Sharing It?</h2>
+<ul>
+<li><strong>Made-up details</strong>: Claude can add a rule or system that nobody mentioned. Trace each requirement back to your notes.</li>
+<li><strong>Vague words</strong>: Replace “fast”, “accurate” and “user-friendly” with something you can measure.</li>
+<li><strong>Confidential information</strong>: Follow your company’s AI policy and only use approved tools and accounts.</li>
+<li><strong>Regulatory rules</strong>: Ask your compliance team to confirm these. Don’t rely on Claude’s answer.</li>
+<li><strong>Length</strong>: Cut anything that doesn’t help someone decide, build or test.</li>
+</ul>
+<h2 id="can-claude-write-a-brd-on-its-own">Can Claude Write a BRD on Its Own?</h2>
+<p>It can write something that looks complete, but it doesn’t know how your teams work or which definition finance will accept. Use it to ask better questions, organise the answers and find gaps. The decisions still need to come from people.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Start with the questions, agree on the KPI definitions, then test them with a few rows of made-up data. Claude makes the writing faster, which leaves you more time for the conversations that matter.</p>
+<p>Once your BRD is agreed, the next step is <a href="../dashboard-mockup-with-claude/">building a dashboard mockup</a>. If you’re working on a data project in insurance, <a href="../#contact">I’d love to hear about it</a>.</p>
+  </div>
+  <aside class="author" aria-label="About the author">
+    <img src="../images/paarisha-emilie-small.webp" width="72" height="72" loading="lazy" alt="">
+    <p><strong>Paarisha Emilie</strong> is a data analyst in Kuala Lumpur and a former underwriter. <a href="../">More about me</a></p>
+  </aside>
+  <nav class="related" aria-labelledby="related">
+    <h2 id="related">Read next</h2>
+    <ul>
+      <li><a href="../dashboard-mockup-with-claude/"><img src="../images/thumbs/insurance-kpi-dashboard-mockup.webp" width="320" height="180" loading="lazy" alt=""><span><strong>How to Build an HTML Dashboard Mockup With Claude</strong><span class="meta">6 min read</span></span></a></li>
+      <li><a href="../google-cloud-data-analytics-review/"><img src="../images/thumbs/google-cloud-data-analytics-certificate.webp" width="320" height="180" loading="lazy" alt=""><span><strong>Google Cloud Data Analytics Certificate Review: Is It Worth Your Time?</strong><span class="meta">5 min read</span></span></a></li>
+      <li><a href="../insurance-mcq-generator-project/"><img src="../images/thumbs/ai-mcq-generator-insurance-exams.webp" width="320" height="180" loading="lazy" alt=""><span><strong>How I Built an AI MCQ Generator for Insurance Exams with Gemini and LangChain</strong><span class="meta">5 min read</span></span></a></li>
+    </ul>
+  </nav>
+  <p class="end"><a class="button" href="../articles/">All articles</a> <a class="button dark" href="../#contact">Get in touch</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap"><div>
+    <span>© 2026 Paarisha Emilie</span>
+    <nav aria-label="Footer">
+      <a href="../articles/">All articles</a>
+      <a href="../insurance-quiz/">Insurance practice quiz</a>
+      <a href="../dashboard-mockup-with-claude/">Dashboard mockup guide</a>
+      <a href="../amii-level-1-my-experience-learnings/">AAII Level 1 guide</a>
+      <a href="../mnrb-scholarship-interview-personal-experience/">MNRB scholarship guide</a>
+    </nav>
+  </div></div>
+</footer>
+</body>
+</html>
