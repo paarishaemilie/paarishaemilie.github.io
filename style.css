@@ -224,3 +224,39 @@ footer nav{flex-wrap:wrap;gap:0 22px}
   .path li a{font-size:13.5px}
   .path li+li::before{margin-inline:6px}
 }
+.assess{position:relative;display:block;width:112px;margin:0 auto 28px;padding:0;border:0;border-radius:50%;background:none;color:inherit;font:inherit;cursor:pointer}
+.assess .photo{margin:0;transition:box-shadow .2s}
+.assess:hover .photo{box-shadow:0 0 0 5px var(--bg),0 0 0 9px var(--amber)}
+.assess:focus-visible{outline:2px solid var(--accent);outline-offset:11px}
+.assess .photo{animation:wobble .7s ease 1.2s}
+.assess:hover .photo{animation:wobble-again .6s ease}
+.bubble{position:absolute;left:calc(100% + 4px);top:-6px;padding:5px 11px;border:1px solid var(--amber);border-radius:14px 14px 14px 3px;background:var(--bg);color:var(--accent);font-size:14px;font-weight:500;line-height:1.35;white-space:nowrap}
+@keyframes wobble{20%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}}
+@keyframes wobble-again{20%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}}
+.risk{width:min(460px,100%);max-width:100%;max-height:100dvh;margin:auto;padding:16px;border:0;background:none;color:var(--ink);overflow:hidden auto}
+.risk::backdrop{background:rgb(38 28 21/.55)}
+.risk [hidden]{display:none}
+.risk .card{position:relative;padding:28px;border-radius:8px;background:var(--bg)}
+.risk .form{color:var(--accent);font-size:15px;font-weight:500}
+.risk h2{margin-top:2px;padding-right:30px;font-size:28px}
+.risk .close{position:absolute;right:10px;top:10px;width:44px;height:44px;padding:0;border:0;background:none;color:var(--soft);font:400 28px/1 inherit;font-size:28px;cursor:pointer}
+.risk dl{margin:18px 0 0}
+.risk dl div{padding-block:11px;border-top:1px solid var(--line)}
+.risk dt{color:var(--soft);font-size:14.5px}
+.risk dd{margin:1px 0 0;font-size:17px;font-weight:500;line-height:1.4}
+.risk .verdict{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:16.5px}
+.choices{display:flex;gap:10px;margin-top:16px}
+.choices .button{flex:1;justify-content:center;padding:0 10px;min-height:48px;background:none;color:var(--ink);font-family:inherit;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.choices .button.dark{background:var(--ink);color:var(--bg)}
+.choices .button:hover{background:var(--accent);color:var(--bg)}
+.risk :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Declining once swaps Decline with Refer. */
+.dodge [data-pick=decline]{transform:translateX(calc(-100% - 10px))}
+.dodge [data-pick=refer]{transform:translateX(calc(100% + 10px))}
+.risk .stamp{position:absolute;right:58px;top:-12px;padding:3px 12px;border:3px solid var(--accent);border-radius:6px;background:var(--bg);color:var(--accent);font-size:23px;font-weight:700;letter-spacing:.02em;transform:rotate(-7deg);animation:stamp .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes stamp{from{opacity:0;transform:rotate(-25deg) scale(2.4)}}
+.bit{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.assess .photo,.assess:hover .photo,.risk .stamp{animation:none}.choices .button{transition:none}}
+.risk h2:focus{outline:0}
+@media(max-width:480px){.bubble{left:62%;top:-24px}}
+@media(max-width:360px){.risk .stamp{right:52px;font-size:18px}}

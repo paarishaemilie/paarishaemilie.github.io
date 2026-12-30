@@ -15,14 +15,51 @@ const shuffle = list => {
   }
   return a;
 };
-let current = [], missed = [], checked = false;
+let current = [], missed = [], checked = false, full = true, result = '';
 
 function go(id) {
   scrollTo({top: 0, behavior: 'instant'});
   $(id).focus({preventScroll: true});
 }
 
-function startQuiz(list, title) {
+// The link follows the address the quiz is opened from.
+const LINK = new URL('./', location.href).href;
+
+function setUpShare(score, total) {
+  const e = encodeURIComponent;
+  result = `I scored ${score} out of ${total} on this insurance exam 301 practice quiz. Can you beat my score?`;
+  $('share-text').textContent = result;
+  $('share-status').textContent = '';
+  $('share-whatsapp').href = `https://wa.me/?text=${e(`${result} ${LINK}`)}`;
+  $('share-linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${e(LINK)}`;
+  $('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${e(LINK)}`;
+  $('share-x').href = `https://twitter.com/intent/tweet?text=${e(result)}&url=${e(LINK)}`;
+  $('share-email').href = `mailto:?subject=${e('Can you beat my insurance quiz score?')}&body=${e(`${result}\n\n${LINK}`)}`;
+  $('share-device').hidden = !navigator.share;
+  $('share').hidden = false;
+}
+
+async function copyResult(message) {
+  try {
+    await navigator.clipboard.writeText(`${result} ${LINK}`);
+    $('share-status').textContent = message;
+  } catch {
+    $('share-status').textContent = `Copy this link to share: ${LINK}`;
+  }
+}
+
+$('share-device').addEventListener('click', () => {
+  navigator.share({title: 'Insurance exam 301 practice quiz', text: result, url: LINK}).catch(() => {});
+});
+$('share-copy').addEventListener('click', () => copyResult('Copied. You can paste it anywhere.'));
+// LinkedIn and Facebook only accept a link, so the score is copied for pasting.
+for (const id of ['share-linkedin', 'share-facebook']) {
+  $(id).addEventListener('click', () => copyResult('Your score is copied. Paste it into your post.'));
+}
+
+function startQuiz(list, title, isFull = true) {
+  full = isFull;
+  $('share').hidden = true;
   // Options are shuffled each time, so the position of an answer cannot be memorised.
   current = shuffle(list).map(q => ({...q, source: q, options: shuffle([q.correct, ...q.wrong])}));
   checked = false;
@@ -84,10 +121,11 @@ $('answers').addEventListener('submit', e => {
   $('retry').textContent = missed.length === 1 ? 'Retry the 1 you missed' : `Retry the ${missed.length} you missed`;
   $('quiz-title').textContent = `You scored ${current.length - missed.length} out of ${current.length}`;
   $('quiz-note').textContent = missed.length ? 'Each answer is explained below. You can retry the ones you missed at the end.' : 'All correct. Each answer is explained below.';
+  if (full) setUpShare(current.length - missed.length, current.length);
   go('quiz-title');
 });
 
-$('retry').addEventListener('click', () => startQuiz(missed, 'Questions you missed'));
+$('retry').addEventListener('click', () => startQuiz(missed, 'Questions you missed', false));
 $('again').addEventListener('click', () => {
   $('quiz').hidden = true;
   $('setup').hidden = $('guide').hidden = false;

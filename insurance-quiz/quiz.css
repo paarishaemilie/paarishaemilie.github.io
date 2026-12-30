@@ -54,3 +54,13 @@ button.button:disabled{opacity:.6;cursor:default}
 .samples summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .samples .scroll,.samples details p{margin-top:4px}
 .samples strong{font-weight:500}
+.share{max-width:44em;margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:6px}
+.share h3{font-size:18px;font-weight:500}
+.share>p{margin-top:4px;color:var(--soft);font-size:16px}
+.ways{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ways .button{min-height:46px;padding:0 18px}
+.share .hint:empty{display:none}
+.share .hint{margin-top:12px}
+.ways .button{gap:9px}
+.ways svg{flex:none;width:17px;height:17px;fill:currentColor}
+.ways svg.line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
