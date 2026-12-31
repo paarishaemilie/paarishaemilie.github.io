@@ -1,9 +1,18 @@
-// Google Analytics, loaded only after a visitor accepts cookies.
+// Google Analytics. It counts visits unless the visitor declines.
+// In Europe and the UK it waits until the visitor accepts.
 // To use a different Google Analytics property, change this ID.
 const GA_ID = 'G-Y7SJDQ1148';
 const LIVE = ['paarishaemilie.com', 'www.paarishaemilie.com'].includes(location.hostname);
 const KEY = 'cookie-choice';
 const PRIVACY = new URL('privacy/', document.currentScript.src).href;
+
+// The device's time zone is a best guess at location. If it's unknown, ask first.
+const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
+const ASK_FIRST = !zone.includes('/') || /^(Europe|Arctic|Etc)\//.test(zone) || [
+  'Atlantic/Reykjavik', 'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Faroe', 'Atlantic/Faeroe',
+  'Africa/Ceuta', 'Asia/Nicosia', 'Asia/Famagusta', 'Indian/Reunion', 'Indian/Mayotte', 'America/Guadeloupe',
+  'America/Martinique', 'America/Cayenne', 'America/Marigot', 'America/St_Barthelemy'
+].includes(zone);
 
 const getChoice = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 const setChoice = value => { try { localStorage.setItem(KEY, value); } catch {} };
@@ -45,9 +54,9 @@ function showBanner(returnTo) {
   banner.className = 'cookies';
   banner.setAttribute('aria-label', 'Cookie choice');
   banner.innerHTML = `<div>
-    <p>Can I use cookies to count visits? They show me which pages people find useful. <a href="${PRIVACY}">Privacy note</a>${
+    <p>${ASK_FIRST ? 'Can I use cookies to count visits?' : 'I use cookies to count visits.'} They show me which pages people find useful. <a href="${PRIVACY}">Privacy note</a>${
       choice ? `<br>Your current choice: <strong>${choice === 'accepted' ? 'accepted' : 'declined'}</strong>.` : ''}</p>
-    <p class="pick"><button type="button" class="button" data-choice="declined">Decline</button><button type="button" class="button" data-choice="accepted">Accept</button></p>
+    <p class="pick"><button type="button" class="button" data-choice="declined">Decline</button><button type="button" class="button" data-choice="accepted">${ASK_FIRST ? 'Accept' : 'OK'}</button></p>
   </div>`;
   const fit = () => { document.body.style.paddingBottom = banner.offsetHeight + 'px'; };
   banner.addEventListener('click', event => {
@@ -72,8 +81,9 @@ function showBanner(returnTo) {
   if (returnTo) banner.querySelector('button').focus();
 }
 
-if (getChoice() === 'accepted') startAnalytics();
-else if (!getChoice()) showBanner();
+const saved = getChoice();
+if (saved === 'accepted' || (!saved && !ASK_FIRST)) startAnalytics();
+if (!saved) showBanner();
 
 for (const button of document.querySelectorAll('[data-cookie-settings]')) {
   button.hidden = false;
